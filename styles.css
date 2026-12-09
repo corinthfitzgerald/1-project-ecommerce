@@ -6,6 +6,16 @@
     font-family: 'Roboto', sans-serif;
 }
 
+html {
+    scroll-behavior: smooth;
+    overflow-y:scroll; /*this prevents the nudge that happens when opening the menu */
+}
+
+body {
+    font-size: 16px;
+    color: #000;
+}
+
 nav {
     height: 80px;
     display: flex;
@@ -15,11 +25,67 @@ img {
     width: 100%;
     height: 100%;
     max-height: 50vh;
-    padding: 20px;
+    padding: 0 20px;
 }
+
 
 p {
     line-height: 1.5;
+}
+
+a {
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+ul {
+    display: flex;
+}
+
+li {
+    list-style-type: none;
+}
+
+h1{ 
+    font-size: 56px;
+    color:#7342d6;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+h2 {
+    font-size: 32px;
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+
+button { 
+    cursor: pointer;
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+.btn {
+    background-color: #7342d6;
+    color: white;
+    padding: 12px 24px;
+    font-size: 20px;
+    border-radius: 4px;
+    border: none;
+    
+}
+.purple {
+    color: #7342d6;
+}
+
+.logo {
+    width: 160px;
 }
 
 .nav__container {
@@ -30,21 +96,6 @@ p {
     justify-content: space-between;
     align-items: center;
     margin: 0 auto;
-}
-
-.purple {
-    color: #7342d6;
-}
-.logo {
-    width: 160px;
-}
-
-ul {
-    display: flex;
-}
-
-li {
-    list-style-type: none;
 }
 
 .nav__link {
@@ -59,6 +110,7 @@ li {
 .nav__link:hover {
     text-decoration: underline;
 }
+
 /* how to style a border shorthand, use this formula; 
 border: 2px solid #7342d6;
 border thickness, border style, border color */
@@ -68,10 +120,97 @@ border thickness, border style, border color */
     border-radius: 4px;
 }
 
+.nav__link:not(.nav__link--primary)::after {
+    transform: translateX(-50%);
+    transition: width 300ms ease;   
+}
+
+.nav__link:not(.nav__link--primary):hover::after {
+    width: 76%;
+}
+
+.nav__link:not(.nav__link--primary):hover {
+    text-decoration: none;
+}
 .nav__link--primary:hover {
     text-decoration: none;
 }
 /*how to put the underline design on all the nav links, but not the primary button, use this formula; */
+
+.btn__menu {
+    background-color: transparent;
+    font-size: 40px;
+    border: none;
+    color: #7342d6;
+    display: none;
+}
+
+.btn__menu {
+    background-color: transparent;
+    font-size: 40px;
+    border: none;
+    color: #7342d6;
+    display: none;
+}
+
+.menu__backdrop {
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.5);
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    visibility: hidden;
+    transition: all 300ms ease;
+    opacity: 0;
+    transform: translate(100%);
+}
+
+.menu--open {
+    max-height: 100vh;
+    overflow: hidden;
+}
+
+.menu--open .menu__backdrop {
+    display: flex;
+    visibility: visible;
+    opacity: 1;
+    transform: translate(0);
+}
+
+.menu__links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.menu__link {
+    position: relative;
+    font-size: 40px;
+    color: white;
+}
+
+.menu__list {
+    padding: 32px 0;
+}
+
+.btn__menu--close {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    padding: 8px;  
+    color: white;
+}
+
+/*
+
+LANDING
+
+*/
 
 #landing {
     background-color: rgba(115, 66, 214, 0.1);
@@ -101,37 +240,6 @@ header {
 }
 /* two actions can be done: align-items: center under .header__description or by adding max-width: 200px. */
 
-h1{ 
-    font-size: 56px;
-    color:#7342d6;
-    margin-bottom: 24px;
-    text-align: center;
-}
-
-h2 {
-    font-size: 32px;
-    margin-bottom: 32px;
-    text-align: center;
-}
-
-
-button { 
-    cursor: pointer;
-}
-
-button:active {
-    transform: translateY(1px);
-}
-
-.btn {
-    background-color: #cbc3dc;
-    color: white;
-    padding: 12px 24px;
-    font-size: 20px;
-    border-radius: 4px;
-    border: none;
-}
-
 .header__img--wrapper {
     padding: 20px;
     z-index: 50;
@@ -146,6 +254,16 @@ button:active {
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
+}
+
+.row__column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.no-cursor {
+    cursor: not-allowed;
 }
 
 /*
@@ -188,7 +306,6 @@ HIGHLIGHTS
     flex-direction: column;
 }
 
-
 .highlight__wrapper { 
     display: flex;
     flex-wrap: wrap;
@@ -199,7 +316,7 @@ HIGHLIGHTS
     width: calc(100%/ 3);
     display: flex;
     flex-direction: column; 
-    align-items: center;
+    /*align-items: center;*/
 }
 
 
@@ -214,7 +331,6 @@ HIGHLIGHTS
     width: 100px; 
     height: 100px;
     display: flex;
-    /*flex-direction: column;*/
     align-items: center;
     justify-content: center;
     border-radius: 4px;
@@ -227,7 +343,7 @@ HIGHLIGHTS
     margin-bottom: 16px;
     text-align: center;
 }
-/*
+
 .container {
     display: flex;
     flex-direction: row;
@@ -252,7 +368,8 @@ HIGHLIGHTS
 font-family:'Roboto', sans-serif; 
 font-size: 8px;
 }
-*/
+
+
 
 /* 
 
@@ -260,7 +377,7 @@ FEATURES
 
 */  
 
-#features {
+#featured {
     padding-top: 8vw;
     background-color: rgba(115, 66, 214, 0.1);
 }
@@ -272,7 +389,7 @@ FEATURES
 
 .book {
     width: calc(100%/ 3);
-    padding: 0 24px;
+    padding: 24px;
 }
 
 .book__img {
@@ -286,6 +403,7 @@ FEATURES
     border-radius: 4px;
     overflow: hidden;
     display: flex;
+    
 }
 
 .book:hover .book__img {
@@ -294,6 +412,7 @@ FEATURES
 
 .book__title {
   font-size: 20px;
+  text-align: center;
   margin-bottom: 8px;
 }
 
@@ -305,14 +424,19 @@ FEATURES
 .book__ratings {
   margin-bottom: 8px;
   color: #fabf2a;
+  text-align: center;
 }
 
 .book__price--normal {
   text-decoration: line-through;
   padding-right: 6px;
-  color: #bfbfbf;
+  color: #666565;
+  text-align: center;
 }
-
+.book__price--sale {
+    color: #7342d6;
+    text-align: center;
+}
 /*
 
 EXPLORE
@@ -320,6 +444,13 @@ EXPLORE
 */
 #explore {
   background-color: rgba(115, 66, 214, 0.1);
+}
+
+
+.row {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
 /* 
@@ -397,3 +528,57 @@ footer {
   }
 }
 
+/*
+
+MEDIA QUERIES
+
+*/
+
+@media(max-width: 550px) {
+    .nav__links {
+        display: none;
+    }
+    .btn__menu {
+        display: block;
+    }
+}
+
+/*
+RESPONSIBENESS TABLETS
+
+*/
+@media(max-width: 768px) {
+    h1 {
+        font-size: 40px;
+    }
+    button {
+        font-size: 18px;
+    }
+    .header_description {
+        padding: 0 24px;
+    }
+    .book {
+        width: 50%;
+    }
+}
+/*
+RESPONSIVENESS PHONES
+
+*/
+
+@media(max-width: 550px) {
+    .nav__links {
+        display: none;
+    }
+
+    .btn__menu {
+        display: block;
+    }
+
+    .highlight {
+        width: 100%;
+    }
+    .highlight: not(:last-child) {
+        margin-bottom: 24px;
+    }
+}
